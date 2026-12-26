@@ -27,7 +27,7 @@ In words: deal n numbered cards to n people. If what we know about the cards of 
 | | |
 |---|---|
 | Original question | Conjecture 3.4 of the arXiv version (v2, 2025-08-10), Conjecture 1 of the journal version (J. Appl. Probab. 63 (2026) 536-551, [doi 10.1017/jpr.2025.10043](https://doi.org/10.1017/jpr.2025.10043)): proved, as printed there |
-| Proof | Written, complete: [note.pdf](note.pdf), source [note.tex](note.tex), 6 pages. Theorems 1 and 2 have the numbers 1.1 and 1.2 there |
+| Proof | Written, complete: [note.pdf](note.pdf), source [note.tex](note.tex), 6 pages. Archived at [doi:10.5281/zenodo.25663737](https://doi.org/10.5281/zenodo.25663737). Theorems 1 and 2 have the numbers 1.1 and 1.2 there |
 | Depends on | Nothing outside the note |
 | Not proved | When the inequality is strict; a lower bound for the difference; other distributions. Theorem 2 fails for sets that are not intervals (example in the note) |
 | Lean | Complete: both theorems, in [lean](lean/), with only the standard axioms `propext`, `Classical.choice` and `Quot.sound`. It follows the proof in the note, except for the computation in Lemma 2.1 |
