@@ -1,0 +1,11 @@
+name = "permutationDistributions"
+defaultTargets = ["Perm"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+# Perm.lean writes the theorems out and prints the axioms; the proof is in the folder Perm
+[[lean_lib]]
+name = "Perm"

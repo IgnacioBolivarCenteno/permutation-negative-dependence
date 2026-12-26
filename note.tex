@@ -1,0 +1,194 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage{microtype}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\DeclareFontShape{OT1}{cmr}{bx}{n}{<->cmbx10}{}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newenvironment{proof}[1][Proof]{\par\smallskip\noindent\textit{#1.}\ }{\hfill$\square$\par\medskip}
+\numberwithin{equation}{section}
+\setlist{itemsep=2pt,topsep=3pt}
+\AtBeginDocument{\abovedisplayskip=6pt plus 2pt minus 3pt \belowdisplayskip=6pt plus 2pt minus 3pt \abovedisplayshortskip=3pt plus 2pt \belowdisplayshortskip=5pt plus 2pt minus 2pt}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\prog}[1]{\texttt{#1}}
+\title{\vspace{-1.6cm}Negative dependence in a permutation distribution\\ under mixed conditions}
+\author{Ignacio Bol\'ivar Centeno}
+\date{2026-12-26}
+\begin{document}
+\maketitle
+\begin{abstract}\noindent
+Let $X=(X_1,\dots,X_n)$ be a uniformly random arrangement of $n$ given real numbers, repeats allowed. Su, Zou and Hu conjectured that for disjoint sets $I,J,K,L$ of positions and every increasing function $\psi$ the conditional expectation $\E[\psi(X_L)\mid X_I\ge x_I,\ X_J\le x_J,\ X_K=x_K]$ is decreasing in $x_I$, $x_J$ and $x_K$. They proved this if only one of the three kinds of condition is present. We prove the conjecture, and more generally the following: if each of some positions is required to have its value in a closed interval, and the ends of these intervals are moved up, then the other values go down in the usual stochastic order. The proof is a short induction on the number of conditions. It is written out in full, and both statements are also proved in the proof assistant Lean.
+\end{abstract}
+
+\section{The statement}
+\paragraph{In words.} Deal $n$ numbered cards to $n$ people, one card each, at random. Suppose we learn of some people that their card is at least some number, of others that it is at most some number, and of others which card they have. If the numbers in this information are made larger, then these people tend to hold larger cards, and it is natural to expect that the cards of the remaining people tend to be smaller. This is what we prove.
+
+\paragraph{Setting.} Let $a_1,\dots,a_n$ be real numbers, not necessarily distinct. A vector $X=(X_1,\dots,X_n)$ has the \emph{permutation distribution} on $a_1,\dots,a_n$ if $X_i=a_{\sigma(i)}$ in law, jointly in $i$, where $\sigma$ is a uniformly random permutation of $[n]=\{1,\dots,n\}$. For $L\subseteq[n]$ let $X_L=(X_i)_{i\in L}$. Inequalities between vectors are meant in each coordinate, \emph{increasing} and \emph{decreasing} are meant in the weak sense, and for random vectors $Y\ge_{\mathrm{st}}Z$ means that $\E\psi(Y)\ge\E\psi(Z)$ for every increasing function $\psi$. We only compare conditions that have positive probability; we call them \emph{possible}. These are the conventions of the source of the question, Su, Zou and Hu \cite{SZH}.
+
+\begin{theorem}[Conjecture 3.4 of \cite{SZH}]\label{thm:conj}
+Let $I,J,K,L$ be pairwise disjoint subsets of $[n]$, and let $\psi:\R^L\to\R$ be increasing. Then
+\[\E\bigl[\psi(X_L)\bigm|X_I\ge x_I,\ X_J\le x_J,\ X_K=x_K\bigr]\]
+is decreasing in $x_I$, $x_J$ and $x_K$, also jointly: if $x_I\le x'_I$, $x_J\le x'_J$, $x_K\le x'_K$ and both conditions are possible, then the value at $(x_I,x_J,x_K)$ is at least the value at $(x'_I,x'_J,x'_K)$.
+\end{theorem}
+
+\begin{theorem}\label{thm:main}
+Let $P,L\subseteq[n]$ be disjoint. For $p\in P$ let $B_p=[l_p,u_p]$ and $B'_p=[l'_p,u'_p]$ be closed intervals, where infinite ends are allowed, with $l_p\le l'_p$ and $u_p\le u'_p$. If both conditions are possible, then
+\begin{equation}\label{eq:main}
+\bigl[X_L\bigm|X_p\in B_p\text{ for all }p\in P\bigr]\ \ge_{\mathrm{st}}\ \bigl[X_L\bigm|X_p\in B'_p\text{ for all }p\in P\bigr].
+\end{equation}
+\end{theorem}
+
+Theorem \ref{thm:conj} is the case $P=I\cup J\cup K$ of Theorem \ref{thm:main} with $B_p=[x_p,\infty)$ for $p\in I$, $B_p=(-\infty,x_p]$ for $p\in J$ and $B_p=[x_p,x_p]$ for $p\in K$. The interval form is ours; it is not part of the conjecture. Possible conditions with $>$ or $<$ are covered too: $X_p>x$ is the condition $X_p\ge\min\{a_i:a_i>x\}$, whose threshold increases with $x$, and $X_p<x$ is the condition $X_p\le\max\{a_i:a_i<x\}$.
+
+\paragraph{An example.} Take the numbers $1,1,2,3,4$ and the conditions $X_1\ge x$, $X_2\le y$, $X_3=z$. We move one threshold after the other:
+\begin{center}
+\begin{tabular}{c|cccc}
+$(x,y,z)$&$(1,2,1)$&$(2,2,1)$&$(2,3,1)$&$(2,3,2)$\\\hline
+number of permutations&24&20&28&10\\
+conditional mean of $X_4$&$17/6$&$27/10$&$5/2$&$2$
+\end{tabular}
+\end{center}
+The means go down, although the number of permutations that satisfy the condition goes down, up and down.
+
+\paragraph{Intervals are needed.} Theorem \ref{thm:main} fails if one of the conditions is $X_p\in C$ with a set $C$ that is not an interval, even if $C$ does not move. Take the numbers $1,2,3$, the condition $X_1\in\{1,3\}$, and $X_2=2$ or $X_2=3$. If $X_2=2$, then $X_3$ is 1 or 3 with equal probability, and $\Prob(X_3\ge2)=1/2$. If $X_2=3$, then $X_1=1$ and $X_3=2$, and $\Prob(X_3\ge2)=1$.
+
+\paragraph{What was known.} Joag-Dev and Proschan \cite[Theorem 2.11]{JDP} showed that permutation distributions are negatively associated, that is, increasing functions of disjoint sets of coordinates have covariance at most 0; see also \cite[Theorem 10]{DPR} for a proof with the FKG inequality and \cite{Karayel} for a formal proof in Isabelle. We quote \cite{JDP} from \cite{DPR}. Negative association does not imply monotonicity in a conditioning threshold in general \cite[Example 2.1]{SZH}. For permutation distributions Su, Zou and Hu \cite[Lemma 3.3]{SZH} proved \eqref{eq:main} if all conditions are of the form $X_p\ge x_p$, or all of the form $X_p\le x_p$, or all of the form $X_p=x_p$. They used it for the scores in a knockout tournament with a random draw and players of equal strength, whose joint law is a permutation distribution. The mixed case is their Conjecture 3.4.
+
+We did not find an earlier answer (search of 2026-12-26). We could not read the following works, so we do not know whether they contain one: the journal version of \cite{SZH}, whose abstract does not mention the conjecture; Zhuang, Su and Hu \cite{ZSH}, which by its abstract concerns random vectors conditioned on the sum of their components; and the older papers \cite{BBSS,JD,HH,HY} on sufficient conditions for negative dependence. By its abstract \cite{HY} proves negative regression dependence, negative tail dependence and negative association for random permutations of independent random variables that are ordered in suitable stochastic orders. Constants are a special case, so the cases with one kind of condition may already be there. The preprint \cite{SH} by two of the authors of \cite{SZH}, of September 2026, treats other questions and does not mention this one.
+
+\paragraph{What is not proved.} We do not say when the inequality is strict, we give no lower bound for the difference of the two sides, and we do not treat other distributions than permutation distributions.
+
+\paragraph{Relation to the proof in \cite{SZH}.} The main step here, Lemma \ref{lem:raise}, raises one of the numbers $a_i$ and compares the conditional laws before and after. The same step, by the same induction on the number of conditions, is in the proof of \cite[Lemma 3.3]{SZH} for conditions $X_p\ge x_p$ only. That proof also goes from a raised number to a known value and from there to a threshold, as we do in Section \ref{sec:move}. With conditions $X_p\ge x_p$ only, the raised number can only become acceptable at a position where it was not. With mixed conditions or with intervals it can become acceptable at some positions and stop being so at others, at the same time. We treat the second case like the first and combine the two with the elementary Lemma \ref{lem:mix}. We compare products of sums instead of quotients, so that impossible conditions do no harm in the induction.
+
+\section{Raising one number}
+\begin{lemma}\label{lem:mix}
+Let $x,x',y,z,b,m,k\ge0$ be real numbers with $x\le x'$, and put
+\[s=x+y,\qquad n=b+m,\qquad s'=x'+z,\qquad n'=b+k .\]
+If $s\,k\le z\,n$ and $y\,n'\le s'\,m$, then $s\,n'\le s'\,n$.
+\end{lemma}
+If all denominators are positive, this says the following. The number $s/n$ is a weighted mean of $x/b$ and $y/m$, and $s'/n'$ is a weighted mean of $x'/b$ and $z/k$. If $s/n\le z/k$, $y/m\le s'/n'$ and $x\le x'$, then $s/n\le s'/n'$.
+\begin{proof}
+Suppose that $sn'>s'n$. Since $s'n\ge0$, we have $n'>0$. The first hypothesis gives
+\[x'n=s'n-zn\le s'n-sk<sn'-sk=sb .\]
+The second one gives $y\,n\,n'\le s'n\,m\le s\,n'm$. We divide by $n'$ and get $yn\le sm$, hence
+\[xn=sn-yn\ge sn-sm=sb .\]
+Together $x'n<xn$, which contradicts $x\le x'$ and $n\ge0$.
+\end{proof}
+
+\paragraph{Notation.} Let $V$ (\emph{positions}) and $M$ (\emph{labels}) be finite sets of the same size, $a=(a_i)_{i\in M}$ a list of real numbers, $P\subseteq V$, and $B=(B_p)_{p\in P}$ a family of intervals. In this section and in Lemma \ref{lem:value} an interval is any subset of $\R$ that contains with two points all points between them. Let $f:\R^{V\setminus P}\to[0,\infty)$ be increasing. We define
+\[S(a,B,f)=\sum_sf\bigl((a_{s(q)})_{q\in V\setminus P}\bigr),\qquad Z(a,B)=S(a,B,1),\]
+where $s$ runs over the bijections $s:V\to M$ with $a_{s(p)}\in B_p$ for all $p\in P$. So $Z(a,B)$ is the number of these bijections. For $i\in M$ let $a^{-i}$ be the list $a$ without the label $i$, and for $p\in P$ let $B^{-p}$ be the family $B$ without $B_p$. The sums $S(a^{-i},B^{-p},f)$ and $Z(a^{-i},B^{-p})$ belong to the positions $V\setminus\{p\}$, the labels $M\setminus\{i\}$ and the conditions at $P\setminus\{p\}$; the function $f$ is the same, because $(V\setminus\{p\})\setminus(P\setminus\{p\})=V\setminus P$. If we sort the bijections by the label $i=s(p)$, we get for every $p\in P$
+\begin{equation}\label{eq:label}
+S(a,B,f)=\sum_{i\in M:\ a_i\in B_p}S(a^{-i},B^{-p},f),\qquad Z(a,B)=\sum_{i\in M:\ a_i\in B_p}Z(a^{-i},B^{-p}).
+\end{equation}
+
+\begin{lemma}\label{lem:raise}
+Let $j\in M$, and let $a$ and $a'$ be lists with $a_i=a'_i$ for all $i\ne j$ and $a_j\le a'_j$. Then
+\begin{equation}\label{eq:raise}
+S(a,B,f)\,Z(a',B)\le S(a',B,f)\,Z(a,B).
+\end{equation}
+\end{lemma}
+In particular, if both lists admit such bijections, then the conditional mean $S/Z$ of $f$ goes up when one number is raised.
+\begin{proof}
+We use induction on $|P|$. Suppose that the lemma holds for all sets $V$, $M$ and all lists and intervals if there are fewer than $|P|$ conditions; if $P=\emptyset$, then this assumption is empty and not used below. Let $c=a_j$ and $c'=a'_j$, so $c\le c'$. We sort the bijections by the position $q=s^{-1}(j)$ of the label $j$. Let
+\[U=\{p\in P:\ c\notin B_p,\ c'\in B_p\},\qquad D=\{p\in P:\ c\in B_p,\ c'\notin B_p\},\]
+the positions that the raised number \emph{enters} and \emph{leaves}. Let $x$, $x'$ be the parts of $S(a,B,f)$, $S(a',B,f)$ that come from bijections with $q\notin U\cup D$, and let $b$, $b'$ be the corresponding parts of $Z(a,B)$, $Z(a',B)$. For $p\in P$ let $S_p$, $Z_p$ be the parts of $S(a,B,f)$, $Z(a,B)$ that come from bijections with $q=p$, and let $S'_p$, $Z'_p$ be the same for $a'$. No bijection with $q\in U$ satisfies the conditions for $a$, and none with $q\in D$ satisfies them for $a'$. Hence
+\begin{align*}
+S(a,B,f)&=x+y,& y&=\sum_{p\in D}S_p,& Z(a,B)&=b+m,& m&=\sum_{p\in D}Z_p,\\
+S(a',B,f)&=x'+z,& z&=\sum_{p\in U}S'_p,& Z(a',B)&=b'+k,& k&=\sum_{p\in U}Z'_p.
+\end{align*}
+\emph{The common part.} Let $s$ be a bijection with $q\notin U\cup D$. Either $q\notin P$, or $B_q$ contains both of $c,c'$ or neither. The values at all positions other than $q$ are the same for $a$ and $a'$. So $s$ satisfies the conditions for $a$ exactly if it satisfies them for $a'$, and the value of $f$ for $a$ is at most the value for $a'$, because $f$ is increasing. Hence $b=b'$ and $x\le x'$.
+
+\emph{Entering.} Let $p\in U$. We show
+\begin{equation}\label{eq:enter}
+S(a,B,f)\,Z'_p\le S'_p\,Z(a,B).
+\end{equation}
+Since $c'\in B_p$, and $a$ and $a'$ agree without the label $j$, we have $S'_p=S(a^{-j},B^{-p},f)$ and $Z'_p=Z(a^{-j},B^{-p})$. By \eqref{eq:label} it is enough to show
+\[S(a^{-i},B^{-p},f)\,Z(a^{-j},B^{-p})\le S(a^{-j},B^{-p},f)\,Z(a^{-i},B^{-p})\qquad\text{for all $i$ with }a_i\in B_p .\]
+As $c\notin B_p$, we have $i\ne j$. Moreover $c\le a_i$: otherwise $a_i<c\le c'$ with $a_i,c'\in B_p$ and $c\notin B_p$, but $B_p$ is an interval. The lists $a^{-i}$ and $a^{-j}$ have the numbers $a_r$, $r\ne i,j$, in common; the remaining number is $c$ in $a^{-i}$ and $a_i$ in $a^{-j}$. So, after renaming one label, $a^{-j}$ is obtained from $a^{-i}$ by raising one number, and the inequality is the induction hypothesis.
+
+\emph{Leaving.} Let $p\in D$. We show
+\begin{equation}\label{eq:leave}
+S_p\,Z(a',B)\le S(a',B,f)\,Z_p .
+\end{equation}
+Since $c\in B_p$, we have $S_p=S(a'^{-j},B^{-p},f)$ and $Z_p=Z(a'^{-j},B^{-p})$. By \eqref{eq:label} for $a'$ it is enough to show
+\[S(a'^{-j},B^{-p},f)\,Z(a'^{-i},B^{-p})\le S(a'^{-i},B^{-p},f)\,Z(a'^{-j},B^{-p})\qquad\text{for all $i$ with }a'_i\in B_p .\]
+As $c'\notin B_p$, we have $i\ne j$. Moreover $a'_i\le c'$: otherwise $c\le c'<a'_i$ with $c,a'_i\in B_p$ and $c'\notin B_p$. The lists $a'^{-j}$ and $a'^{-i}$ differ in one number, which is $a'_i$ in the first and $c'$ in the second. So the inequality is again the induction hypothesis.
+
+\emph{End of the proof.} We sum \eqref{eq:enter} over $p\in U$ and \eqref{eq:leave} over $p\in D$ and get
+\[(x+y)\,k\le z\,(b+m),\qquad y\,(b+k)\le(x'+z)\,m .\]
+With $x\le x'$ these are the hypotheses of Lemma \ref{lem:mix}. Its conclusion $(x+y)(b+k)\le(x'+z)(b+m)$ is \eqref{eq:raise}.
+\end{proof}
+
+\section{Moving the intervals}\label{sec:move}
+We keep the notation. The next lemma says that the values at the free positions tend to go down if the value at one position $p$ is known and goes up.
+
+\begin{lemma}\label{lem:value}
+Let $p\in P$ and $i,i'\in M$ with $a_i\le a_{i'}$. Then
+\[S(a^{-i'},B^{-p},f)\,Z(a^{-i},B^{-p})\le S(a^{-i},B^{-p},f)\,Z(a^{-i'},B^{-p}).\]
+\end{lemma}
+\begin{proof}
+For $i=i'$ this is an equality. Otherwise the lists $a^{-i'}$ and $a^{-i}$ differ in one number, which is $a_i$ in the first and $a_{i'}$ in the second. So this is Lemma \ref{lem:raise}.
+\end{proof}
+
+\begin{lemma}\label{lem:one}
+Let $B$ and $C$ be two families of closed intervals that are equal except at one position $p\in P$, where $B_p=[l,u]$ and $C_p=[l',u']$ with $l\le l'$ and $u\le u'$. Then $S(a,C,f)\,Z(a,B)\le S(a,B,f)\,Z(a,C)$.
+\end{lemma}
+\begin{proof}
+Divide the labels $i$ with $a_i\in B_p\cup C_p$ into three groups:
+\[G_1:\ a_i\in B_p\setminus C_p,\qquad G_0:\ a_i\in B_p\cap C_p,\qquad G_2:\ a_i\in C_p\setminus B_p .\]
+A point of $B_p\setminus C_p$ is smaller than $l'$, because it is at most $u\le u'$; so it is smaller than every point of $C_p$. A point of $C_p\setminus B_p$ is larger than $u$, because it is at least $l'\ge l$; so it is larger than every point of $B_p$. Hence $a_i\le a_{i'}$ whenever $i\in G_1$, $i'\in G_0\cup G_2$, and whenever $i\in G_0$, $i'\in G_2$. For $r=0,1,2$ let $F_r=\sum_{i\in G_r}S(a^{-i},B^{-p},f)$ and $N_r=\sum_{i\in G_r}Z(a^{-i},B^{-p})$. We sum Lemma \ref{lem:value} over pairs of labels and get
+\[F_2N_1\le F_1N_2,\qquad F_0N_1\le F_1N_0,\qquad F_2N_0\le F_0N_2 .\]
+By \eqref{eq:label}, and since $B^{-p}=C^{-p}$, we have $S(a,B,f)=F_1+F_0$, $Z(a,B)=N_1+N_0$, $S(a,C,f)=F_2+F_0$ and $Z(a,C)=N_2+N_0$. Therefore
+\begin{align*}
+&S(a,B,f)\,Z(a,C)-S(a,C,f)\,Z(a,B)\\
+&\qquad=(F_1N_2-F_2N_1)+(F_1N_0-F_0N_1)+(F_0N_2-F_2N_0)\ \ge\ 0 .
+\end{align*}
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{thm:main}]
+Let $V=M=[n]$, let $\psi:\R^L\to\R$ be increasing, and let $f(x)=\max\{\psi(x_L)+t,0\}$ for $x\in\R^{V\setminus P}$, which makes sense because $L\subseteq V\setminus P$. The constant $t$ is chosen so large that $\psi(X_L)+t\ge0$ for each of the finitely many values of $X$. Then $f$ is increasing and nonnegative, and for a possible condition $B$
+\begin{equation}\label{eq:mean}
+\frac{S(a,B,f)}{Z(a,B)}=\E\bigl[\psi(X_L)\bigm|X_p\in B_p\text{ for all }p\in P\bigr]+t ,
+\end{equation}
+since all permutations have the same probability. We go from $B$ to $B'$ through the family $([l_p,u'_p])_{p\in P}$. First we replace $B_p=[l_p,u_p]$ by $[l_p,u'_p]$, one position $p$ after the other. Then we replace $[l_p,u'_p]$ by $B'_p=[l'_p,u'_p]$, one position after the other. In the first part every condition on the way is implied by the condition $B$, because $[l_p,u_p]\subseteq[l_p,u'_p]$. In the second part every condition on the way is implied by $B'$, because $[l'_p,u'_p]\subseteq[l_p,u'_p]$. So all of them are possible, and $Z>0$ throughout. By Lemma \ref{lem:one} the quotient \eqref{eq:mean} does not increase in any step. So its value for $B'$ is at most its value for $B$. As $\psi$ is arbitrary, this is \eqref{eq:main}.
+\end{proof}
+
+The way through $[l_p,u'_p]$ is chosen with care, because thresholds that are moved one after the other can meet an impossible condition. For the numbers $1,2,3$ and the change of $(X_1,X_2)=(1,2)$ to $(X_1,X_2)=(2,3)$, the condition $(X_1,X_2)=(2,2)$ in between is impossible.
+
+\section{The proof in Lean}\label{sec:lean}
+Both theorems are proved in Lean 4 with its library Mathlib (version 4.36.0 of both), in the folder \prog{lean} that accompanies this text. The proof has no unproved step and uses only the standard axioms \prog{propext}, \prog{Classical.choice} and \prog{Quot.sound}.
+
+\paragraph{The statements.} Theorem \ref{thm:conj} is \prog{conjecture\_3\_4\_written\_out} in the file \prog{Perm.lean}. The probability space is the set of permutations of $n$ indices with Mathlib's uniform probability measure, $X_i=a_{\sigma(i)}$, and the conditional expectation is the integral with respect to Mathlib's conditional measure. The theorem says that this integral is decreasing in the triple $(x_I,x_J,x_K)$, with the order in each coordinate, on the set of triples for which the condition has positive probability. Theorem \ref{thm:main} is there in two forms: for increasing functions $\psi$ (\prog{Perm.interval\_condMean}), and for the probabilities of up-sets (sets that contain with a vector all larger ones), as an inequality between products of numbers of permutations (\prog{interval\_theorem\_written\_out}). The second form is written out for real numbers; \prog{Perm.interval\_theorem} is the same for values in any linearly ordered set.
+
+\paragraph{What the reader must trust.} That the definitions say what they should. For Theorem \ref{thm:conj} there is one definition outside Mathlib, the uniform measure on the permutations, which is Mathlib's \prog{uniformOn} for the set of all of them; every set of permutations is an event. The form of Theorem \ref{thm:main} with numbers of permutations uses only definitions of Mathlib; the form with increasing functions uses the event and the mean as they are defined in \prog{Perm/Defs.lean}. The rest is checked by Lean.
+
+\paragraph{What Lean does not check.} The numerical examples of Section 1, the example that shows that intervals are needed, the remark on conditions with $>$ or $<$, and the remarks on earlier work are not part of the Lean proof. The Lean proof follows Sections 2 and 3, for sets that contain with two points all points between them, and with another computation for Lemma \ref{lem:mix}.
+
+\section{Status, checks and use of AI}\label{sec:status}
+\paragraph{Status.} No human expert has refereed the proof or this text. An AI agent (Claude) that had not found the proof or written this text derived every step of it again, tested the lemmas and Theorem \ref{thm:main} with a program of its own, compared the statements with Conjecture 3.4 of \cite{SZH} and with the Lean files, and found no error. Another such agent checked line by line a longer proof that uses the same induction, but goes from $c$ to $c'$ in small steps in place of Lemma \ref{lem:mix}. The proof given here is the one that Lean checks, apart from the computation in Lemma \ref{lem:mix}.
+
+\paragraph{The programs.} They are in the folder \prog{checks} and use exact arithmetic; the proof does not depend on them. \prog{proof\_steps.py} tests the equations and inequalities of Sections 2 and 3 on random lists of at most six numbers, and Lemma \ref{lem:mix} for all integers from 0 to 4. \prog{statement.py} tests Theorem \ref{thm:conj} from its definition for $n=3$ and $n=4$ with $|L|\le2$ and for $n=5$ with $|L|=1$, and Theorem \ref{thm:main} for $n=3$ and $n=4$, for all patterns of repeated numbers, all thresholds and all up-sets. \prog{examples.py} computes the numbers in Sections 1 and 3. The first two contain controls, that is, changed statements that have to fail.
+
+\paragraph{Use of AI.} The proofs, the programs, the Lean files and this text were produced with Anthropic's Claude Opus 5.6, directed by Ignacio Bol\'ivar Centeno. They were checked by separate AI agents and by Lean, as described above.
+
+\paragraph{Licence.} Text: CC BY 4.0. Programs and Lean files: Apache 2.0.
+
+\begin{thebibliography}{99}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}\footnotesize
+\bibitem{BBSS} H.~W.~Block, V.~Bueno, T.~H.~Savits, M.~Shaked, Probability inequalities via negative dependence for random variables conditioned on order statistics, Naval Res.\ Logist.\ 34 (1987) 547-554. Not read.
+\bibitem{DPR} D.~Dubhashi, V.~Priebe, D.~Ranjan, Negative dependence through the FKG inequality, BRICS Report RS-96-27, Aarhus, 1996, \url{https://tidsskrift.dk/brics/article/view/20008}.
+\bibitem{HH} T.~Hu, J.~Hu, Sufficient conditions for negative association of random variables, Statist.\ Probab.\ Lett.\ 45 (1999) 167-173. Only the abstract was read.
+\bibitem{HY} T.~Hu, J.~Yang, Further developments on sufficient conditions for negative dependence of random variables, Statist.\ Probab.\ Lett.\ 66 (2004) 369-381. Only the abstract was read.
+\bibitem{JD} K.~Joag-Dev, Conditional negative dependence in stochastic ordering and interchangeable random variables, in: Topics in Statistical Dependence, IMS Lecture Notes Monogr.\ Ser., 1990, 295-298. Not read.
+\bibitem{JDP} K.~Joag-Dev, F.~Proschan, Negative association of random variables, with applications, Ann.\ Statist.\ 11 (1983) 286-295, \href{https://doi.org/10.1214/aos/1176346079}{doi:10.1214/aos/1176346079}. Quoted from \cite{DPR}.
+\bibitem{Karayel} E.~Karayel, Negatively associated random variables, Archive of Formal Proofs, 2025, \url{https://www.isa-afp.org/entries/Negative_Association.html}.
+\bibitem{SH} Y.~Su, T.~Hu, Full negative regression dependence: counterexamples for tail dependence and negative association, \href{https://arxiv.org/abs/2609.23313}{arXiv:2609.23313}, 2026.
+\bibitem{SZH} Y.~Su, Z.~Zou, T.~Hu, Negative dependence in knockout tournaments, \href{https://arxiv.org/abs/2505.01971v2}{arXiv:2505.01971v2}, 2025; J.~Appl.\ Probab.\ 63 (2026) 536-551, \href{https://doi.org/10.1017/jpr.2025.10043}{doi:10.1017/jpr.2025.10043}. All references are to the arXiv version; the journal version was not read.
+\bibitem{ZSH} W.~Zhuang, Y.~Su, T.~Hu, Generating negative regression dependence via conditioning operations, Statist.\ Probab.\ Lett.\ 231 (2026) 110623, \href{https://doi.org/10.1016/j.spl.2025.110623}{doi:10.1016/j.spl.2025.110623}. Only the abstract was read.
+\end{thebibliography}
+\end{document}
