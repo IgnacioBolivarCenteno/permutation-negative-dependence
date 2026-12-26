@@ -26,14 +26,14 @@ In words: deal n numbered cards to n people. If what we know about the cards of 
 
 | | |
 |---|---|
-| Original question | Conjecture 3.4 of the arXiv version (v2, 2025-08-10): proved, as printed there |
-| Proof | Written, complete: [note.pdf](note.pdf), source [note.tex](note.tex), 5 pages. Theorems 1 and 2 have the numbers 1.1 and 1.2 there |
+| Original question | Conjecture 3.4 of the arXiv version (v2, 2025-08-10), Conjecture 1 of the journal version (J. Appl. Probab. 63 (2026) 536-551, [doi 10.1017/jpr.2025.10043](https://doi.org/10.1017/jpr.2025.10043)): proved, as printed there |
+| Proof | Written, complete: [note.pdf](note.pdf), source [note.tex](note.tex), 6 pages. Theorems 1 and 2 have the numbers 1.1 and 1.2 there |
 | Depends on | Nothing outside the note |
 | Not proved | When the inequality is strict; a lower bound for the difference; other distributions. Theorem 2 fails for sets that are not intervals (example in the note) |
 | Lean | Complete: both theorems, in [lean](lean/), with only the standard axioms `propext`, `Classical.choice` and `Quot.sound`. It follows the proof in the note, except for the computation in Lemma 2.1 |
 | Review | No human expert has refereed the proof or the note. An AI agent (Claude) that had not found the proof or written the note derived every step again, tested the lemmas and Theorem 2 with a program of its own, and compared the statements with Conjecture 3.4 and with the Lean files. Another such agent checked line by line a longer proof with the same induction. Neither found an error |
-| Earlier sources | We did not find an earlier answer (search of 2026-12-26) |
-| Could not be read | The journal version of the source, J. Appl. Probab. 63 (2026) 536-551, [doi 10.1017/jpr.2025.10043](https://doi.org/10.1017/jpr.2025.10043): we do not know whether it still states the conjecture. W. Zhuang, Y. Su, T. Hu, *Generating negative regression dependence via conditioning operations*, Statist. Probab. Lett. 231 (2026) 110623, [doi 10.1016/j.spl.2025.110623](https://doi.org/10.1016/j.spl.2025.110623): only the abstract was read; it concerns vectors conditioned on the sum of their components. Four older papers on negative dependence (Block, Bueno, Savits, Shaked 1987; Joag-Dev 1990; Hu, Hu 1999; Hu, Yang 2004): at most the abstracts were read |
+| Earlier sources | We did not find an earlier answer (search of 2026-12-26). The case of one known value at a single position is due to Block, Savits and Shaked (1985), as quoted by Hu and Yang, Statist. Probab. Lett. 66 (2004) 369-381, who extend it to random permutations of independent random variables |
+| Could not be read | W. Zhuang, Y. Su, T. Hu, *Generating negative regression dependence via conditioning operations*, Statist. Probab. Lett. 231 (2026) 110623, [doi 10.1016/j.spl.2025.110623](https://doi.org/10.1016/j.spl.2025.110623): only the abstract was read; it concerns vectors conditioned on the sum of their components. Three older papers on negative dependence (Block, Bueno, Savits, Shaked 1987; Joag-Dev 1990; Hu, Hu 1999): at most the abstracts were read |
 
 ## Idea of the proof
 
